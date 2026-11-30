@@ -1,0 +1,14 @@
+{
+  "name": "tihiy-dom",
+  "version": "1.0.0",
+  "description": "Сайт бронирования номеров бутик-отеля «Тихий дом»",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "express": "^4.22.3"
+  }
+}
