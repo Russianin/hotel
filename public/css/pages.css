@@ -338,9 +338,10 @@
 .room-gallery {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
   gap: 7px;
-  height: clamp(300px, 56vh, 630px);
+  height: clamp(420px, 62vh, 630px);
 }
 .room-gallery__item {
   position: relative;
@@ -400,7 +401,7 @@
 }
 .room-specs {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  grid-template-columns: repeat(4, 1fr);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -455,7 +456,7 @@
 }
 .amenities {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  grid-template-columns: 1fr 1fr;
   gap: 0 34px;
 }
 .amenities li {
@@ -653,7 +654,7 @@
 }
 .booking-fields {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  grid-template-columns: 1fr 1fr;
   gap: 0 14px;
   margin-top: 4px;
 }
@@ -886,3 +887,54 @@
 
 
 
+
+@media (max-width: 1100px) {
+  .booking-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 14px;
+  }
+}
+@media (max-width: 760px) {
+  .room-gallery {
+    display: flex;
+    height: auto;
+    gap: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .room-gallery::-webkit-scrollbar {
+    display: none;
+  }
+  .room-gallery__item {
+    flex: 0 0 86%;
+    aspect-ratio: 4 / 3;
+    scroll-snap-align: start;
+  }
+  .room-gallery__item--main {
+    grid-row: auto;
+  }
+  .room-gallery__all {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+  }
+  .room-specs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .room-specs li:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .room-specs li:nth-child(4) {
+    border-top: 1px solid var(--line);
+  }
+  .amenities {
+    grid-template-columns: 1fr;
+  }
+  .booking-fields {
+    display: block;
+  }
+}

@@ -1,8 +1,10 @@
 const path = require('node:path');
 const express = require('express');
 const config = require('./config');
-const { getDb, closeDb } = require('./db');
-const { seed } = require('./seed');
+const { getDb, closeDb } = require('../src/models/database');
+const { initDatabase } = require('../src/models/initDatabase');
+const queries = require('../src/models/queries');
+const { findOrCreateUser } = queries;
 const { CATEGORY_LABELS } = require('./categories');
 const {
   cleanText,
@@ -16,7 +18,7 @@ const {
   validateStay,
 } = require('./utils');
 const { hotel, limits } = config;
-seed();
+initDatabase();
 const app = express();
 const db = getDb();
 app.disable('x-powered-by');
@@ -285,6 +287,7 @@ api.post('/bookings', rateLimit({ max: 6, windowMs: 60_000 }), (req, res, next) 
       if (!isRoomAvailable(row.id, stay.checkIn, stay.checkOut)) {
         throw httpError(409, 'К сожалению, этот номер только что забронировали. Выберите другие даты.');
       }
+      const userId = findOrCreateUser(email, name, phone);
       for (let attempt = 0; attempt < 5; attempt += 1) {
         const exists = db.prepare('SELECT id FROM bookings WHERE reference = ?').get(reference);
         if (!exists) break;
@@ -293,11 +296,12 @@ api.post('/bookings', rateLimit({ max: 6, windowMs: 60_000 }), (req, res, next) 
       const result = db
         .prepare(
           `INSERT INTO bookings
-             (reference, room_id, check_in, check_out, guests, nights, total_price, guest_name, email, phone, comment, status)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'confirmed')`,
+             (reference, user_id, room_id, check_in, check_out, guests, nights, total_price, guest_name, email, phone, comment, status)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'confirmed')`,
         )
         .run(
           reference,
+          userId,
           row.id,
           stay.checkIn,
           stay.checkOut,
@@ -360,13 +364,7 @@ api.post('/requests', rateLimit({ max: 5, windowMs: 60_000 }), (req, res, next) 
     if (message.length < 10) throw httpError(400, 'Расскажите чуть подробнее — минимум 10 символов', { message: 'Слишком короткое сообщение' });
     if (message.length > 2000) throw httpError(400, 'Сообщение слишком длинное', { message: 'Максимум 2000 символов' });
     const topic = REQUEST_TOPICS.has(body.topic) ? body.topic : 'other';
-    db.prepare('INSERT INTO requests (name, email, phone, topic, message) VALUES (?, ?, ?, ?, ?)').run(
-      name,
-      email || null,
-      phone || null,
-      topic,
-      message,
-    );
+    queries.saveContactMessage({ name, email, phone, topic, message });
     res.status(201).json({
       message: 'Спасибо! Мы получили сообщение и ответим в течение рабочего дня.',
     });
@@ -379,7 +377,10 @@ api.post('/subscribe', rateLimit({ max: 5, windowMs: 60_000 }), (req, res, next)
     const body = req.body || {};
     const email = validateEmail(body.email);
     const exists = db.prepare('SELECT id FROM subscribers WHERE email = ?').get(email);
-    if (!exists) db.prepare('INSERT INTO subscribers (email) VALUES (?)').run(email);
+    if (!exists) {
+      const subscriberUserId = findOrCreateUser(email, null, null);
+      db.prepare('INSERT INTO subscribers (email, user_id) VALUES (?, ?)').run(email, subscriberUserId);
+    }
     res.status(exists ? 200 : 201).json({
       message: 'Готово! Будем присылать вам тихие новости — не чаще раза в месяц.',
     });
@@ -403,6 +404,78 @@ api.get('/reviews', (req, res, next) => {
   } catch (error) {
     next(error);
   }
+});
+/* День 15: CRUD-маршруты для товаров (номеров) и обращений */
+api.get('/products', (req, res) => {
+  res.json({ products: queries.getAllProducts() });
+});
+api.get('/products/:id', (req, res, next) => {
+  try {
+    const product = queries.getProductById(Number(req.params.id));
+    if (!product) throw httpError(404, 'Продукт не найден');
+    res.json({ product });
+  } catch (error) {
+    next(error);
+  }
+});
+api.post('/products', (req, res, next) => {
+  try {
+    const body = req.body || {};
+    if (!body.slug || !body.name || !body.price) {
+      throw httpError(400, 'Укажите slug, name и price', { slug: 'Обязательное поле' });
+    }
+    const product = queries.createProduct(body);
+    res.status(201).json({ message: 'Продукт создан', product });
+  } catch (error) {
+    next(error);
+  }
+});
+api.put('/products/:id', (req, res, next) => {
+  try {
+    const product = queries.updateProduct(Number(req.params.id), req.body || {});
+    if (!product) throw httpError(404, 'Продукт не найден');
+    res.json({ message: 'Продукт обновлен', product });
+  } catch (error) {
+    next(error);
+  }
+});
+api.delete('/products/:id', (req, res, next) => {
+  try {
+    const deleted = queries.deleteProduct(Number(req.params.id));
+    if (!deleted) throw httpError(404, 'Продукт не найден');
+    res.json({ message: 'Продукт удален' });
+  } catch (error) {
+    next(error);
+  }
+});
+api.post('/contact', (req, res, next) => {
+  try {
+    const body = req.body || {};
+    if (body.consent !== true && body.consent !== 'on' && body.consent !== 'true') {
+      throw httpError(400, 'Необходимо согласие на обработку персональных данных', {
+        consent: 'Подтвердите согласие',
+      });
+    }
+    const name = validateName(body.name);
+    const email = validateEmail(body.email, false);
+    const phone = validatePhone(body.phone, false);
+    if (!email && !phone) {
+      throw httpError(400, 'Оставьте e-mail или телефон для ответа', { email: 'Укажите контакт' });
+    }
+    const message = cleanText(body.message, 2000);
+    if (message.length < 10) throw httpError(400, 'Расскажите чуть подробнее — минимум 10 символов', { message: 'Слишком короткое сообщение' });
+    const topic = REQUEST_TOPICS.has(body.topic) ? body.topic : 'other';
+    const saved = queries.saveContactMessage({ name, email, phone, topic, message });
+    res.status(201).json({
+      message: 'Спасибо! Мы получили сообщение и ответим в течение рабочего дня.',
+      saved,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+api.get('/contact', (req, res) => {
+  res.json({ count: queries.getContactMessagesCount() });
 });
 api.use((req, res, next) => {
   next(httpError(404, 'API-метод не найден'));

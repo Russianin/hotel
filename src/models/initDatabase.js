@@ -1,4 +1,6 @@
-const { getDb } = require('./db');
+/* День 15: создание таблиц базы данных и добавление тестовых данных */
+
+const { getDb } = require('./database');
 const pad = (value) => String(value).padStart(2, '0');
 function localISO(date) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
@@ -367,8 +369,103 @@ const demoBookings = [
   { roomSlug: 'suite', checkIn: addDays(5), checkOut: addDays(8), guests: 2, name: 'Демо-гость', email: 'demo2@example.com', phone: '+7 900 000-00-02' },
   { roomSlug: 'family', checkIn: addDays(1), checkOut: addDays(3), guests: 3, name: 'Демо-гость', email: 'demo3@example.com', phone: '+7 900 000-00-03' },
 ];
-function seed() {
+const users = [
+  { name: 'Анна', email: 'anna@example.com', phone: '+7 910 111-22-33' },
+  { name: 'Дмитрий', email: 'dmitry@example.com', phone: '+7 921 222-33-44' },
+  { name: 'Мария', email: 'maria@example.com', phone: '+7 987 333-44-55' },
+  { name: 'Илья', email: 'ilya@example.com', phone: '+7 916 444-55-66' },
+  { name: 'Софья', email: 'sofya@example.com', phone: '+7 831 555-66-77' },
+  { name: 'Алексей', email: 'alexey@example.com', phone: '+7 343 666-77-88' },
+  { name: 'Демо-гость', email: 'demo1@example.com', phone: '+7 900 000-00-01' },
+  { name: 'Демо-гость', email: 'demo2@example.com', phone: '+7 900 000-00-02' },
+  { name: 'Демо-гость', email: 'demo3@example.com', phone: '+7 900 000-00-03' },
+];
+
+function initDatabase() {
   const db = getDb();
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS users (
+      id         INTEGER PRIMARY KEY AUTOINCREMENT,
+      name       TEXT,
+      email      TEXT NOT NULL UNIQUE,
+      phone      TEXT,
+      created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+    );
+    CREATE TABLE IF NOT EXISTS rooms (
+      id            INTEGER PRIMARY KEY AUTOINCREMENT,
+      slug          TEXT NOT NULL UNIQUE,
+      name          TEXT NOT NULL,
+      title         TEXT NOT NULL,
+      category      TEXT NOT NULL,
+      tagline       TEXT NOT NULL,
+      description   TEXT NOT NULL,
+      price         INTEGER NOT NULL CHECK (price > 0),
+      area          INTEGER NOT NULL CHECK (area > 0),
+      capacity      INTEGER NOT NULL CHECK (capacity > 0),
+      beds          TEXT NOT NULL,
+      floor         TEXT NOT NULL,
+      image         TEXT NOT NULL,
+      badge         TEXT,
+      features      TEXT NOT NULL DEFAULT '[]',
+      gallery       TEXT NOT NULL DEFAULT '[]',
+      sort_order    INTEGER NOT NULL DEFAULT 0,
+      created_at    TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+    );
+    CREATE TABLE IF NOT EXISTS bookings (
+      id            INTEGER PRIMARY KEY AUTOINCREMENT,
+      reference     TEXT NOT NULL UNIQUE,
+      user_id       INTEGER NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
+      room_id       INTEGER NOT NULL REFERENCES rooms(id) ON DELETE RESTRICT,
+      check_in      TEXT NOT NULL,
+      check_out     TEXT NOT NULL,
+      guests        INTEGER NOT NULL CHECK (guests > 0),
+      nights        INTEGER NOT NULL CHECK (nights > 0),
+      total_price   INTEGER NOT NULL CHECK (total_price > 0),
+      guest_name    TEXT NOT NULL,
+      email         TEXT NOT NULL,
+      phone         TEXT NOT NULL,
+      comment       TEXT,
+      status        TEXT NOT NULL DEFAULT 'confirmed' CHECK (status IN ('confirmed', 'cancelled')),
+      created_at    TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+      CHECK (check_out > check_in)
+    );
+    CREATE INDEX IF NOT EXISTS idx_bookings_room_dates
+      ON bookings (room_id, check_in, check_out, status);
+    CREATE TABLE IF NOT EXISTS requests (
+      id            INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id       INTEGER REFERENCES users(id) ON DELETE SET NULL,
+      name          TEXT NOT NULL,
+      email         TEXT,
+      phone         TEXT,
+      topic         TEXT NOT NULL DEFAULT 'other',
+      message       TEXT NOT NULL,
+      status        TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'in_progress', 'closed')),
+      created_at    TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+    );
+    CREATE TABLE IF NOT EXISTS reviews (
+      id            INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id       INTEGER REFERENCES users(id) ON DELETE SET NULL,
+      author        TEXT NOT NULL,
+      city          TEXT,
+      rating        INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
+      text          TEXT NOT NULL,
+      room          TEXT,
+      approved      INTEGER NOT NULL DEFAULT 1,
+      created_at    TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+    );
+    CREATE TABLE IF NOT EXISTS subscribers (
+      id            INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id       INTEGER NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
+      email         TEXT NOT NULL UNIQUE,
+      created_at    TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+    );
+  `);
+  
+    const userCount = db.prepare('SELECT COUNT(*) AS count FROM users').get().count;
+  if (userCount === 0) {
+    const insertUser = db.prepare('INSERT INTO users (name, email, phone) VALUES (?, ?, ?)');
+    for (const user of users) insertUser.run(user.name, user.email, user.phone);
+  }
   const roomCount = db.prepare('SELECT COUNT(*) AS count FROM rooms').get().count;
   if (roomCount === 0) {
     const insertRoom = db.prepare(`
@@ -401,27 +498,30 @@ function seed() {
   const reviewCount = db.prepare('SELECT COUNT(*) AS count FROM reviews').get().count;
   if (reviewCount === 0) {
     const insertReview = db.prepare(`
-      INSERT INTO reviews (author, city, rating, text, room, created_at)
-      VALUES (?, ?, ?, ?, ?, ?)
+      INSERT INTO reviews (author, city, rating, text, room, user_id, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?)
     `);
     for (const review of reviews) {
-      insertReview.run(review.author, review.city, review.rating, review.text, review.room, review.created_at);
+      const reviewUser = db.prepare('SELECT id FROM users WHERE name = ?').get(review.author);
+      insertReview.run(review.author, review.city, review.rating, review.text, review.room, reviewUser ? reviewUser.id : null, review.created_at);
     }
   }
   const bookingCount = db.prepare('SELECT COUNT(*) AS count FROM bookings').get().count;
   if (bookingCount === 0) {
     const insertBooking = db.prepare(`
       INSERT INTO bookings
-        (reference, room_id, check_in, check_out, guests, nights, total_price, guest_name, email, phone, comment, status)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'confirmed')
+        (reference, user_id, room_id, check_in, check_out, guests, nights, total_price, guest_name, email, phone, comment, status)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'confirmed')
     `);
     let index = 1;
     for (const booking of demoBookings) {
       const room = db.prepare('SELECT id, price FROM rooms WHERE slug = ?').get(booking.roomSlug);
+      const bookingUser = db.prepare('SELECT id FROM users WHERE email = ?').get(booking.email);
       if (!room) continue;
       const nights = Math.round((new Date(booking.checkOut) - new Date(booking.checkIn)) / 86_400_000);
       insertBooking.run(
         `DEMO-${String(index).padStart(3, '0')}`,
+        bookingUser ? bookingUser.id : null,
         room.id,
         booking.checkIn,
         booking.checkOut,
@@ -446,5 +546,7 @@ if (require.main === module) {
     bookings: db.prepare('SELECT COUNT(*) AS count FROM bookings').get().count,
   };
   console.log('База данных готова:', summary);
+
 }
-module.exports = { seed };
+
+module.exports = { initDatabase };

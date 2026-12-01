@@ -117,7 +117,6 @@ function populateRoom(data) {
   });
   loading.hidden = true;
   content.hidden = false;
-  mobileBar.hidden = false;
   submitButton.disabled = true;
   loadRelatedRooms();
   checkAvailability();
@@ -148,7 +147,6 @@ function showSummary(nights, total) {
   summaryGrand.textContent = `${formatPrice(total)} ₽`;
 }
 function updateBarPrice() {
-  if (room) barPrice.textContent = formatPrice(room.price);
 }
 async function checkAvailability() {
   if (!room) return;
@@ -267,7 +265,6 @@ function showSuccess(booking) {
   successBox.hidden = false;
   isAvailable = false;
   submitButton.disabled = true;
-  mobileBar.hidden = true;
   qs('[data-success-name]').textContent = booking.guestName;
   qs('[data-success-ref]').textContent = booking.reference;
   qs('[data-success-checkin]').textContent = formatDate(booking.checkIn, { year: true });
@@ -280,7 +277,6 @@ function showSuccess(booking) {
 qs('[data-booking-reset]')?.addEventListener('click', () => {
   successBox.hidden = true;
   form.hidden = false;
-  mobileBar.hidden = false;
   form.reset();
   checkIn.value = addDaysISO(todayISO(), 7);
   checkOut.value = addDaysISO(todayISO(), 9);

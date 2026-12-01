@@ -12,21 +12,21 @@
   <meta property="og:title" content="Тихий дом — бутик-отель в центре Москвы">
   <meta property="og:description" content="Бутик-отель «Тихий дом» в Хамовниках: 12 тихих номеров, завтраки, библиотека и сад. Бронируйте напрямую на сайте.">
   <meta property="og:image" content="/images/hero.jpg">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/merriweather-normal-cyr-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/roboto-condensed-normal-cyr-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/home.css">
-  <link rel="stylesheet" href="css/pages.css">
-  <link rel="stylesheet" href="css/inner.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/merriweather-normal-cyr-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/roboto-condensed-normal-cyr-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/inner.css">
 </head>
 <body class="page-home" data-page="home">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
 
 <header class="site-header site-header--over-hero" data-header>
   <div class="site-header__inner container">
-    <a class="logo" href="index.html">
+    <a class="logo" href="/">
       <svg class="logo__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
         <path d="M6.5 33V17.5L20 6.5l13.5 11V33" stroke="currentColor" stroke-width="1.3"/>
         <path d="M14.5 33V23.5h11V33" stroke="currentColor" stroke-width="1.3"/>
@@ -38,10 +38,10 @@
     </a>
 
 <nav class="main-nav" aria-label="Основная навигация">
-      <a href="index.html" aria-current="page">Главная</a>
-      <a href="rooms.html">Номера</a>
-      <a href="about.html">О нас</a>
-      <a href="contacts.html">Контакты</a>
+      <a href="/" aria-current="page">Главная</a>
+      <a href="/rooms">Номера</a>
+      <a href="/about">О нас</a>
+      <a href="/contacts">Контакты</a>
     </nav>
         <div class="site-header__actions">
   <a class="site-header__phone" href="tel:+74951201707">+7 (495) 120-17-07</a>
@@ -56,10 +56,10 @@
 <div class="mobile-menu" id="mobile-menu" data-mobile-menu aria-hidden="true">
   <div class="mobile-menu__inner container">
     <nav class="mobile-menu__nav" aria-label="Мобильная навигация">
-      <a href="index.html"><span>01</span>Главная</a>
-      <a href="rooms.html"><span>02</span>Номера</a>
-      <a href="about.html"><span>03</span>О нас</a>
-      <a href="contacts.html"><span>04</span>Контакты</a>
+      <a href="/"><span>01</span>Главная</a>
+      <a href="/rooms"><span>02</span>Номера</a>
+      <a href="/about"><span>03</span>О нас</a>
+      <a href="/contacts"><span>04</span>Контакты</a>
     </nav>
     <div class="mobile-menu__bottom">
       <div class="mobile-menu__contacts">
@@ -72,7 +72,7 @@
         <p>Москва, Тихий переулок, 7</p>
         <p class="muted">м. Кропоткинская · 7 минут пешком</p>
       </div>
-      <a class="btn btn--accent" href="rooms.html">Выбрать номер <span class="btn__arrow">→</span></a>
+      <a class="btn btn--accent" href="/rooms">Выбрать номер <span class="btn__arrow">→</span></a>
     </div>
   </div>
 </div>
@@ -81,7 +81,7 @@
 <main id="main">
   <section class="hero">
     <div class="hero__media">
-      <img src="images/hero.jpg" alt="Номер «Тихий дом» с тёплым вечерним светом" fetchpriority="high">
+      <img src="/images/hero.jpg" alt="Номер «Тихий дом» с тёплым вечерним светом" fetchpriority="high">
     </div>
     <div class="hero__veil"></div>
 
@@ -89,8 +89,8 @@
       <h1 class="hero__title">Тихий<br><em>дом</em></h1>
       <p class="hero__subtitle">Место, где город затихает,<br>а время идёт медленнее.</p>
       <div class="hero__actions">
-        <a class="btn btn--light" href="rooms.html">Выбрать номер <span class="btn__arrow">→</span></a>
-        <a class="btn btn--ghost-light" href="about.html">О доме</a>
+        <a class="btn btn--light" href="/rooms">Выбрать номер <span class="btn__arrow">→</span></a>
+        <a class="btn btn--ghost-light" href="/about">О доме</a>
       </div>
       <ul class="hero__facts" aria-label="Коротко об отеле">
         <li>12 номеров</li>
@@ -157,7 +157,7 @@
           <p class="eyebrow">Номера</p>
           <h2 class="display">У каждого —<br>свой характер</h2>
         </div>
-        <a class="link-arrow" href="rooms.html" data-reveal>Все номера <span aria-hidden="true">→</span></a>
+        <a class="link-arrow" href="/rooms" data-reveal>Все номера <span aria-hidden="true">→</span></a>
       </div>
 
       <div class="room-grid" id="featured-rooms" aria-live="polite" aria-busy="true">
@@ -244,7 +244,7 @@
         </article>
       </div>
 
-      <a class="link-arrow perks__link" href="rooms.html" data-reveal>Выбрать номер <span aria-hidden="true">→</span></a>
+      <a class="link-arrow perks__link" href="/rooms" data-reveal>Выбрать номер <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -260,15 +260,15 @@
 
       <div class="photo-strip" data-reveal>
         <figure>
-          <div class="photo-strip__media"><img src="images/lobby.jpg" alt="Библиотека с камином в лобби отеля" loading="lazy"></div>
+          <div class="photo-strip__media"><img src="/images/lobby.jpg" alt="Библиотека с камином в лобби отеля" loading="lazy"></div>
           <figcaption><b>Библиотека</b><span>камин и 2 000 книг</span></figcaption>
         </figure>
         <figure>
-          <div class="photo-strip__media"><img src="images/restaurant.jpg" alt="Ресторан отеля с высокими окнами" loading="lazy"></div>
+          <div class="photo-strip__media"><img src="/images/restaurant.jpg" alt="Ресторан отеля с высокими окнами" loading="lazy"></div>
           <figcaption><b>Ресторан</b><span>завтрак до полудня</span></figcaption>
         </figure>
         <figure>
-          <div class="photo-strip__media"><img src="images/breakfast.jpg" alt="Завтрак с кофе и выпечкой" loading="lazy"></div>
+          <div class="photo-strip__media"><img src="/images/breakfast.jpg" alt="Завтрак с кофе и выпечкой" loading="lazy"></div>
           <figcaption><b>Завтрак</b><span>можно не торопить</span></figcaption>
         </figure>
       </div>
@@ -341,7 +341,7 @@
           </div>
         </dl>
 
-        <a class="link-arrow" href="contacts.html">Как добраться <span aria-hidden="true">→</span></a>
+        <a class="link-arrow" href="/contacts">Как добраться <span aria-hidden="true">→</span></a>
       </div>
 
       <aside class="location__panel" data-reveal aria-label="Что рядом с отелем">
@@ -359,14 +359,14 @@
   </section>
 
   <section class="cta">
-    <img class="cta__image" src="images/exterior-night.jpg" alt="Фасад отеля вечером" loading="lazy">
+    <img class="cta__image" src="/images/exterior-night.jpg" alt="Фасад отеля вечером" loading="lazy">
     <div class="cta__veil"></div>
     <div class="container cta__content" data-reveal>
       <p class="eyebrow eyebrow--light">Бронирование</p>
       <h2 class="display">Забронируйте<br><em>тишину заранее</em></h2>
       <p>Лучшие даты расходятся за несколько недель. Напишите нам — или выберите номер прямо сейчас.</p>
       <div class="cta__actions">
-        <a class="btn btn--light" href="rooms.html">Выбрать номер <span class="btn__arrow">→</span></a>
+        <a class="btn btn--light" href="/rooms">Выбрать номер <span class="btn__arrow">→</span></a>
         <a class="btn btn--ghost-light" href="tel:+74951201707">+7 (495) 120-17-07</a>
       </div>
     </div>
@@ -377,7 +377,7 @@
   <div class="container">
     <div class="site-footer__top">
       <div class="site-footer__brand">
-        <a class="logo logo--light" href="index.html">
+        <a class="logo logo--light" href="/">
           <svg class="logo__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
             <path d="M6.5 33V17.5L20 6.5l13.5 11V33" stroke="currentColor" stroke-width="1.3"/>
             <path d="M14.5 33V23.5h11V33" stroke="currentColor" stroke-width="1.3"/>
@@ -396,10 +396,10 @@
 
       <nav class="site-footer__nav" aria-label="Навигация в подвале">
         <p class="site-footer__title">Навигация</p>
-        <a href="index.html">Главная</a>
-        <a href="rooms.html">Номера</a>
-        <a href="about.html">О нас</a>
-        <a href="contacts.html">Контакты</a>
+        <a href="/">Главная</a>
+        <a href="/rooms">Номера</a>
+        <a href="/about">О нас</a>
+        <a href="/contacts">Контакты</a>
       </nav>
 
       <div class="site-footer__contacts">
@@ -430,8 +430,8 @@
 
 
 
-  <script type="module" src="js/main.js"></script>
-    <script type="module" src="js/home.js"></script>
+  <script type="module" src="/js/main.js"></script>
+    <script type="module" src="/js/home.js"></script>
 </body>
 </html>
 

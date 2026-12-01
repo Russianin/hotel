@@ -12,21 +12,21 @@
   <meta property="og:title" content="Стандарт «Тихая комната» — Тихий дом">
   <meta property="og:description" content="Всё, что нужно, — и ни одной лишней детали. 18 м², до 2 гостей. Бронирование онлайн.">
   <meta property="og:image" content="/images/hero.jpg">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/merriweather-normal-cyr-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/roboto-condensed-normal-cyr-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/home.css">
-  <link rel="stylesheet" href="css/pages.css">
-  <link rel="stylesheet" href="css/inner.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/merriweather-normal-cyr-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/roboto-condensed-normal-cyr-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/inner.css">
 </head>
 <body class="page-inner page-room" data-page="rooms">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
 
 <header class="site-header site-header--solid" data-header>
   <div class="site-header__inner container">
-    <a class="logo" href="index.html">
+    <a class="logo" href="/">
       <svg class="logo__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
         <path d="M6.5 33V17.5L20 6.5l13.5 11V33" stroke="currentColor" stroke-width="1.3"/>
         <path d="M14.5 33V23.5h11V33" stroke="currentColor" stroke-width="1.3"/>
@@ -38,10 +38,10 @@
     </a>
 
 <nav class="main-nav" aria-label="Основная навигация">
-      <a href="index.html">Главная</a>
-      <a href="rooms.html" aria-current="page">Номера</a>
-      <a href="about.html">О нас</a>
-      <a href="contacts.html">Контакты</a>
+      <a href="/">Главная</a>
+      <a href="/rooms" aria-current="page">Номера</a>
+      <a href="/about">О нас</a>
+      <a href="/contacts">Контакты</a>
     </nav>
         <div class="site-header__actions">
   <a class="site-header__phone" href="tel:+74951201707">+7 (495) 120-17-07</a>
@@ -56,10 +56,10 @@
 <div class="mobile-menu" id="mobile-menu" data-mobile-menu aria-hidden="true">
   <div class="mobile-menu__inner container">
     <nav class="mobile-menu__nav" aria-label="Мобильная навигация">
-      <a href="index.html"><span>01</span>Главная</a>
-      <a href="rooms.html"><span>02</span>Номера</a>
-      <a href="about.html"><span>03</span>О нас</a>
-      <a href="contacts.html"><span>04</span>Контакты</a>
+      <a href="/"><span>01</span>Главная</a>
+      <a href="/rooms"><span>02</span>Номера</a>
+      <a href="/about"><span>03</span>О нас</a>
+      <a href="/contacts"><span>04</span>Контакты</a>
     </nav>
     <div class="mobile-menu__bottom">
       <div class="mobile-menu__contacts">
@@ -72,7 +72,7 @@
         <p>Москва, Тихий переулок, 7</p>
         <p class="muted">м. Кропоткинская · 7 минут пешком</p>
       </div>
-      <a class="btn btn--accent" href="rooms.html">Выбрать номер <span class="btn__arrow">→</span></a>
+      <a class="btn btn--accent" href="/rooms">Выбрать номер <span class="btn__arrow">→</span></a>
     </div>
   </div>
 </div>
@@ -82,9 +82,9 @@
   <section class="room-detail">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Хлебные крошки">
-        <a href="index.html">Главная</a>
+        <a href="/">Главная</a>
         <span aria-hidden="true">/</span>
-        <a href="rooms.html">Номера</a>
+        <a href="/rooms">Номера</a>
         <span aria-hidden="true">/</span>
         <span aria-current="page">Номер</span>
       </nav>
@@ -98,7 +98,7 @@
         <p class="eyebrow">Что-то не так</p>
         <h1>Не удалось открыть номер</h1>
         <p data-room-error-text>Проверьте соединение и попробуйте ещё раз.</p>
-        <a class="btn btn--accent" href="rooms.html">Вернуться к каталогу</a>
+        <a class="btn btn--accent" href="/rooms">Вернуться к каталогу</a>
       </div>
 
       <div class="room-content" data-room-content hidden>
@@ -302,7 +302,7 @@
           <p class="eyebrow">Ещё варианты</p>
           <h2 class="display">Другие комнаты<br>этого дома</h2>
         </div>
-        <a class="link-arrow" href="rooms.html" data-reveal>Все номера <span aria-hidden="true">→</span></a>
+        <a class="link-arrow" href="/rooms" data-reveal>Все номера <span aria-hidden="true">→</span></a>
       </div>
       <div class="room-grid" id="related-rooms" aria-live="polite"></div>
     </div>
@@ -323,7 +323,7 @@
   <div class="container">
     <div class="site-footer__top">
       <div class="site-footer__brand">
-        <a class="logo logo--light" href="index.html">
+        <a class="logo logo--light" href="/">
           <svg class="logo__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
             <path d="M6.5 33V17.5L20 6.5l13.5 11V33" stroke="currentColor" stroke-width="1.3"/>
             <path d="M14.5 33V23.5h11V33" stroke="currentColor" stroke-width="1.3"/>
@@ -342,10 +342,10 @@
 
       <nav class="site-footer__nav" aria-label="Навигация в подвале">
         <p class="site-footer__title">Навигация</p>
-        <a href="index.html">Главная</a>
-        <a href="rooms.html">Номера</a>
-        <a href="about.html">О нас</a>
-        <a href="contacts.html">Контакты</a>
+        <a href="/">Главная</a>
+        <a href="/rooms">Номера</a>
+        <a href="/about">О нас</a>
+        <a href="/contacts">Контакты</a>
       </nav>
 
       <div class="site-footer__contacts">
@@ -376,8 +376,8 @@
 
 
 
-  <script type="module" src="js/main.js"></script>
-    <script type="module" src="js/room.js"></script>
+  <script type="module" src="/js/main.js"></script>
+    <script type="module" src="/js/room.js"></script>
 </body>
 </html>
 

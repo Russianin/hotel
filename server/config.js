@@ -25,7 +25,7 @@ const hotel = {
 module.exports = {
   ROOT,
   PORT: Number(process.env.PORT) || 3000,
-  DB_PATH: process.env.DB_PATH || path.join(ROOT, 'data', 'hotel.db'),
+  DB_PATH: process.env.DB_PATH || path.join(ROOT, 'database.db'),
   PUBLIC_DIR: path.join(ROOT, 'public'),
   hotel,
   limits: {
