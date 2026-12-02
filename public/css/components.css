@@ -403,7 +403,6 @@
   pointer-events: none;
 }
 
-/* ---------- модальное окно ---------- */
 .modal {
   position: fixed;
   inset: 0;

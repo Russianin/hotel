@@ -405,7 +405,6 @@ api.get('/reviews', (req, res, next) => {
     next(error);
   }
 });
-/* День 15: CRUD-маршруты для товаров (номеров) и обращений */
 api.get('/products', (req, res) => {
   res.json({ products: queries.getAllProducts() });
 });

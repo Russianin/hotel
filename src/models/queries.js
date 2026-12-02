@@ -1,6 +1,3 @@
-/* День 15: CRUD-функции (Create, Read, Update, Delete) */
-/* products — каталог номеров отеля (то, что продает гостиница) */
-
 const { getDb } = require('./database');
 
 function parseRoom(row) {
@@ -19,7 +16,6 @@ function findOrCreateUser(email, name, phone) {
   return Number(result.lastInsertRowid);
 }
 
-/* ---------- Read ---------- */
 
 function getAllProducts() {
   return getDb().prepare('SELECT * FROM rooms ORDER BY sort_order ASC, id ASC').all().map(parseRoom);
@@ -45,7 +41,6 @@ function getContactMessagesCount() {
   return getDb().prepare('SELECT COUNT(*) AS count FROM requests').get().count;
 }
 
-/* ---------- Create ---------- */
 
 function createProduct(data) {
   const result = getDb()
@@ -83,7 +78,6 @@ function saveContactMessage(data) {
   return getContactMessageById(Number(result.lastInsertRowid));
 }
 
-/* ---------- Update ---------- */
 
 function updateProduct(id, data) {
   const current = getProductById(id);
@@ -118,7 +112,6 @@ function updateContactMessageStatus(id, status) {
   return result.changes > 0 ? getContactMessageById(id) : null;
 }
 
-/* ---------- Delete ---------- */
 
 function deleteProduct(id) {
   return getDb().prepare('DELETE FROM rooms WHERE id = ?').run(id).changes > 0;

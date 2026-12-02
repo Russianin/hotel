@@ -1,4 +1,3 @@
-/* День 15: создание таблиц базы данных и добавление тестовых данных */
 
 const { getDb } = require('./database');
 const pad = (value) => String(value).padStart(2, '0');

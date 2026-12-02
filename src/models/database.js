@@ -1,5 +1,3 @@
-/* День 15: подключение к SQLite (без ORM, встроенный модуль node:sqlite) */
-
 const fs = require('node:fs');
 const path = require('node:path');
 const { DatabaseSync } = require('node:sqlite');
